@@ -8,7 +8,7 @@ const model = new ChatGroq({
     apiKey : env.GROQ_API_KEY
 })
 
-const  stuructureModel = model.withStructuredOutput(z.object({
+const  structureModel = model.withStructuredOutput(z.object({
     title: z.string().min(1).max(50).describe("The title of the conversation on the basis of the user's message")
 }))
 
@@ -25,7 +25,7 @@ export async function generateTitle(message) {
 
    const humanMessage = new HumanMessage(message);
    
-   const response = await stuructureModel.invoke([systemMessage, humanMessage]);
+   const response = await structureModel.invoke([systemMessage, humanMessage]);
 
    return response;
 }
