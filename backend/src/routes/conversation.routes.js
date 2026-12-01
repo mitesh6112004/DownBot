@@ -2,6 +2,11 @@ import { Router } from "express"
 import { requireAuth } from "../middleware/auth.middleware";
 import { sendMessageValidator } from "../validators/conversation.validator";
 import { validate } from "../middleware/validate.middleware";
+import {
+  handleMessage,
+  getAllConversations,
+  getMessagesByConversation,
+} from "../controller/conversation.controller.js";
 
 const router = Router(); 
 
@@ -11,7 +16,11 @@ const router = Router();
  * @desc handle the user message
  * req.body should contain the user message and conversation ID (conversationId is optional)
  */
-router.post("/", requireAuth, sendMessageValidator, validate);
+router.post("/", requireAuth, sendMessageValidator, validate, handleMessage);
+
+router.get("/",requireAuth,getAllConversations);
+
+router.get("/messages/:conversationId",requireAuth,getMessagesByConversation);
 
 
 export default router ; 
