@@ -1,7 +1,7 @@
 import { Router } from "express"
-import { requireAuth } from "../middleware/auth.middleware";
-import { sendMessageValidator } from "../validators/conversation.validator";
-import { validate } from "../middleware/validate.middleware";
+import { requireAuth } from "../middleware/auth.middleware.js";
+import { sendMessageValidator } from "../validators/conversation.validator.js";
+import { validate } from "../middleware/validate.middleware.js";
 import {
   handleMessage,
   getAllConversations,
